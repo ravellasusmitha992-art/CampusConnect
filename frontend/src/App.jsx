@@ -9,6 +9,7 @@ import Events from './pages/Events.jsx';
 import Announcements from './pages/Announcements.jsx';
 import Forum from './pages/Forum.jsx';
 import Admin from './pages/Admin.jsx';
+import WorkspaceHome from './workspace/WorkspaceHome.jsx';
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/forum" element={
           <ProtectedRoute allowedRoles={['STUDENT', 'FACULTY', 'ADMIN']}><Forum /></ProtectedRoute>
         } />
+        <Route path="/workspace/*" element={<ProtectedRoute><WorkspaceHome /></ProtectedRoute>} />
         <Route path="/admin" element={
           <ProtectedRoute allowedRoles={['ADMIN']}><Admin /></ProtectedRoute>
         } />

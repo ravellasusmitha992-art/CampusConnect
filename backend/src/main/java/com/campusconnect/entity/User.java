@@ -1,6 +1,7 @@
 package com.campusconnect.entity;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 @Entity
@@ -19,6 +20,7 @@ public class User {
     private String email;
 
     @Column(nullable = false)
+    @JsonIgnore
     private String password; // BCrypt hashed
 
     @Enumerated(EnumType.STRING)
