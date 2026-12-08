@@ -12,6 +12,7 @@ import Forum from './pages/Forum.jsx';
 import Admin from './pages/Admin.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Footer from './components/Footer.jsx';
+import BackToTop from './components/BackToTop.jsx';
 
 export default function App() {
     return (
@@ -28,6 +29,7 @@ export default function App() {
                 <Route path="/admin" element={<ProtectedRoute allowedRoles={['ADMIN']}><Admin /></ProtectedRoute>} />
             </Routes>
             <Footer />
+<BackToTop />
         </>
     );
 }
