@@ -117,19 +117,18 @@ button.primary {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-button.primary:hover { background: var(--navy-deep); }
+button.primary:hover {
+  background: var(--navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
 
-.error {
-  color: var(--danger);
-  background: #FEF2F2;
-  border: 1px solid #FCA5A5;
-  border-radius: 6px;
-  padding: 9px 12px;
-  margin-bottom: 12px;
-  font-size: 13.5px;
+button.primary:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 h2 { margin-bottom: 16px; font-size: 26px; }
