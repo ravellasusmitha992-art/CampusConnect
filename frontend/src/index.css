@@ -586,3 +586,25 @@ a {
 a:hover {
   text-decoration-thickness: 2px;
 }
+
+/* ---------- Empty state styling ---------- */
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.empty-state h3 {
+  color: var(--ink);
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.empty-state p {
+  font-size: 14px;
+  line-height: 1.6;
+}
