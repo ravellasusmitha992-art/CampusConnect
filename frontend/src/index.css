@@ -601,3 +601,25 @@ li:last-child {
 .poster-card:hover {
   border-color: var(--amber);
 }
+
+/* ---------- Improved footer styling ---------- */
+.app-footer {
+  border-top: 3px solid var(--amber);
+  box-shadow: 0 -2px 12px rgba(20, 20, 40, 0.06);
+}
+
+.app-footer a {
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.app-footer a:hover {
+  color: var(--amber) !important;
+  text-decoration: underline !important;
+}
+
+@media (max-width: 640px) {
+  .app-footer {
+    padding: 24px 16px !important;
+    margin-top: 28px !important;
+  }
+}
