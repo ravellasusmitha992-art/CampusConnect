@@ -512,3 +512,24 @@ h3 { margin-bottom: 8px; font-size: 17px; }
 .password-form { max-width: 520px; }
 .profile-success { padding: 10px 13px; margin-bottom: 14px; border: 1px solid #86EFAC; border-radius: 7px; background: #F0FDF4; color: #166534; font-size: 14px; }
 @media (max-width: 640px) { .profile-grid { grid-template-columns: 1fr; } .profile-heading h1 { font-size: 29px; } .profile-avatar { width: 52px; height: 52px; } .profile-form-footer { align-items: stretch; flex-direction: column; } .profile-save { width: 100% !important; } }
+ .back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(20,30,60,0.2);
+  z-index: 1000;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top:hover {
+  background: var(--amber-dark);
+  transform: translateY(-3px);
+}
