@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
   --navy: #16213E;
@@ -15,6 +15,9 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: 'Inter', -apple-system, sans-serif;
@@ -36,7 +39,7 @@ h1, h2, h3, .display {
   align-items: center;
   background: var(--navy-deep);
   color: white;
-  padding: 16px 32px;
+  padding: 18px 40px;
   box-shadow: 0 1px 0 rgba(255,255,255,0.06);
 }
 
@@ -53,6 +56,12 @@ h1, h2, h3, .display {
 }
 
 .navbar a:hover, .navbar button:hover { color: var(--amber); }
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 
 .brand {
   font-family: 'Fraunces', serif;
@@ -92,10 +101,14 @@ input, select, textarea {
   transition: border-color 0.15s ease;
 }
 
+
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--slate);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.18);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
 
 button.primary {
   width: 100%;
@@ -107,23 +120,22 @@ button.primary {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-button.primary:hover { background: var(--navy-deep); }
-
-.error {
-  color: var(--danger);
-  background: #FEF2F2;
-  border: 1px solid #FCA5A5;
-  border-radius: 6px;
-  padding: 9px 12px;
-  margin-bottom: 12px;
-  font-size: 13.5px;
+button.primary:hover {
+  background: var(--navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-h2 { margin-bottom: 16px; font-size: 26px; }
-h3 { margin-bottom: 8px; font-size: 17px; }
+button.primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+h2 { margin-bottom: 20px; font-size: 26px; line-height: 1.25; }
+h3 { margin-bottom: 10px; font-size: 17px; line-height: 1.3; }
 
 /* ---------- Auth split-screen ---------- */
 .auth-shell {
@@ -334,13 +346,21 @@ h3 { margin-bottom: 8px; font-size: 17px; }
   .hero h1 { font-size: 34px; }
 }
 
+
 .feature-card {
   background: var(--card);
   border-radius: 12px;
   padding: 26px 22px;
   box-shadow: 0 8px 24px rgba(20,30,60,0.08);
   border-top: 3px solid var(--amber);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(20,30,60,0.14);
+}
+
 
 .feature-card h3 {
   font-size: 17px;
@@ -381,6 +401,11 @@ h3 { margin-bottom: 8px; font-size: 17px; }
   object-fit: cover;
   display: block;
   background: var(--bg);
+  transition: transform 0.3s ease;
+}
+
+.poster-card:hover .poster-image {
+  transform: scale(1.04);
 }
 
 .poster-body {
@@ -450,6 +475,11 @@ h3 { margin-bottom: 8px; font-size: 17px; }
   object-fit: cover;
   border-radius: 10px;
   display: block;
+  transition: transform 0.3s ease;
+}
+
+.modal-poster-image:hover {
+  transform: scale(1.03);
 }
 
 /* ---------- Clickable announcement cards ---------- */
@@ -498,3 +528,98 @@ h3 { margin-bottom: 8px; font-size: 17px; }
 .password-form { max-width: 520px; }
 .profile-success { padding: 10px 13px; margin-bottom: 14px; border: 1px solid #86EFAC; border-radius: 7px; background: #F0FDF4; color: #166534; font-size: 14px; }
 @media (max-width: 640px) { .profile-grid { grid-template-columns: 1fr; } .profile-heading h1 { font-size: 29px; } .profile-avatar { width: 52px; height: 52px; } .profile-form-footer { align-items: stretch; flex-direction: column; } .profile-save { width: 100% !important; } }
+ .back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(20,30,60,0.2);
+  z-index: 1000;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top:hover {
+  background: var(--amber-dark);
+  transform: translateY(-3px);
+}
+
+/* Active Navbar Link Highlight */
+.navbar a.active {
+  color: var(--amber);
+  font-weight: 700;
+  border-bottom: 2px solid var(--amber);
+  padding-bottom: 5px;
+}
+/* Disabled Button Styling */
+button:disabled,
+button.primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+button:disabled:hover,
+button.primary:disabled:hover {
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Consistent list item spacing ---------- */
+ul,
+ol {
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+
+
+/* ---------- Card border hover styling ---------- */
+.card,
+.poster-card {
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.poster-card:hover {
+  border-color: var(--amber);
+}
+
+/* ---------- Improved footer styling ---------- */
+.app-footer {
+  border-top: 3px solid var(--amber);
+  box-shadow: 0 -2px 12px rgba(20, 20, 40, 0.06);
+}
+
+.app-footer a {
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.app-footer a:hover {
+  color: var(--amber) !important;
+  text-decoration: underline !important;
+}
+
+@media (max-width: 640px) {
+  .app-footer {
+    padding: 24px 16px !important;
+    margin-top: 28px !important;
+  }
+}
