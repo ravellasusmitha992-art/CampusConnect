@@ -1,10 +1,10 @@
-
+﻿
 import React from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Footer() {
   return (
-    <footer style={{
+    <footer className="app-footer" style={{
       background: '#0D1526',
       color: 'white',
       padding: '28px 20px',
@@ -45,8 +45,9 @@ export default function Footer() {
         color: 'rgba(255,255,255,0.5)',
         fontSize: '12px'
       }}>
-        © {new Date().getFullYear()} CampusConnect. All rights reserved.
+        Â© {new Date().getFullYear()} CampusConnect. All rights reserved.
       </p>
     </footer>
   );
 }
+
