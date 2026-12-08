@@ -72,8 +72,11 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                // Registration rules must come before the general event rules.
+                .requestMatchers(HttpMethod.POST, "/api/events/*/registrations").hasRole("STUDENT")
+                .requestMatchers(HttpMethod.DELETE, "/api/events/*/registrations").hasRole("STUDENT")
+                .requestMatchers(HttpMethod.GET, "/api/events/*/registrations").hasAnyRole("FACULTY", "ADMIN")
                 .requestMatchers(HttpMethod.GET, "/api/events/**", "/api/announcements/**", "/api/questions/**").authenticated()
-                .requestMatchers(HttpMethod.POST, "/api/events/*/join").hasRole("STUDENT")
                 .requestMatchers(HttpMethod.POST, "/api/events/**").hasRole("FACULTY")
                 .requestMatchers(HttpMethod.PUT, "/api/events/**").hasRole("FACULTY")
                 .requestMatchers(HttpMethod.DELETE, "/api/events/**").hasRole("FACULTY")
