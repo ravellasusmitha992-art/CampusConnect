@@ -53,6 +53,12 @@ h1, h2, h3, .display {
 }
 
 .navbar a:hover, .navbar button:hover { color: var(--amber); }
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 
 .brand {
   font-family: 'Fraunces', serif;
