@@ -24,7 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.datasource.username=sa",
         "spring.datasource.password=",
         "spring.jpa.hibernate.ddl-auto=create-drop",
-        "spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect"
+        "spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
+        "jwt.secret=campusConnectTestSecretKeyForJwtSigning2026MustBeLongEnough",
+        "jwt.expiration.ms=86400000",
+        "app.cors.allowed-origin=http://localhost:5173"
 })
 class AuthControllerIntegrationTest {
 
@@ -83,3 +86,5 @@ class AuthControllerIntegrationTest {
                 .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
     }
 }
+
+
