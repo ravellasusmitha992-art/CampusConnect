@@ -651,3 +651,13 @@ li:last-child {
   background-color: var(--amber);
   color: #202020;
 }
+
+/* Improve scrollbar appearance */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--amber);
+  border-radius: 8px;
+}
