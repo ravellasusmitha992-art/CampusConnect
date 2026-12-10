@@ -638,3 +638,10 @@ li:last-child {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Improve keyboard navigation focus visibility */
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
