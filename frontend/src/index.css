@@ -686,3 +686,12 @@ tbody tr {
 tbody tr:hover {
   background-color: rgba(245, 158, 11, 0.08);
 }
+
+/* Improve table header styling */
+thead th {
+  background-color: var(--navy);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 14px;
+}
