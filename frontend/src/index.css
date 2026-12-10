@@ -695,3 +695,9 @@ thead th {
   text-align: left;
   padding: 12px 14px;
 }
+
+/* Improve table cell spacing */
+tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
