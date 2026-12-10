@@ -645,3 +645,9 @@ li:last-child {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* Improve text selection appearance */
+::selection {
+  background-color: var(--amber);
+  color: #202020;
+}
