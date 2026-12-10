@@ -677,3 +677,12 @@ textarea::placeholder {
   color: var(--ink-soft);
   opacity: 0.75;
 }
+
+/* Improve table row hover feedback */
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(245, 158, 11, 0.08);
+}
