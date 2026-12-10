@@ -701,3 +701,12 @@ tbody td {
   padding: 12px 14px;
   vertical-align: middle;
 }
+
+/* Improve table border styling */
+tbody td {
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  border-bottom: 2px solid var(--amber);
+}
