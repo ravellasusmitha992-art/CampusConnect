@@ -670,3 +670,10 @@ textarea:-webkit-autofill {
   -webkit-text-fill-color: var(--ink);
   caret-color: var(--ink);
 }
+
+/* Improve form placeholder readability */
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
