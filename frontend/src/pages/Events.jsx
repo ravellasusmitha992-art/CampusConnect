@@ -13,14 +13,18 @@ function formatEventDate(value) {
   });
 }
 
-function isEventPast(value, today) {
-  if (!value) return false;
+function getEventDateStatus(value, today) {
+  if (!value) return { isPast: false, daysUntil: null };
   const eventDate = new Date(value);
-  if (Number.isNaN(eventDate.getTime())) return false;
+  if (Number.isNaN(eventDate.getTime())) return { isPast: false, daysUntil: null };
 
-  const eventDay = new Date(eventDate.getFullYear(), eventDate.getMonth(), eventDate.getDate());
-  const todayDay = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  return eventDay < todayDay;
+  const eventDay = Date.UTC(eventDate.getFullYear(), eventDate.getMonth(), eventDate.getDate());
+  const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const daysUntil = Math.round((eventDay - todayDay) / 86400000);
+  return {
+    isPast: daysUntil < 0,
+    daysUntil: daysUntil < 0 ? null : daysUntil
+  };
 }
 
 export default function Events() {
@@ -159,42 +163,52 @@ export default function Events() {
         <div className="card"><p>No events are available right now.</p></div>
       ) : (
         <div className="poster-grid">
-          {events.map((event) => (
-            <article className="poster-card" key={event.id}>
-              {event.posterUrl && <img className="poster-image" src={event.posterUrl} alt={`${event.title} poster`} />}
-              <div className="poster-body">
-                <div className="event-title-row">
-                  <h3>{event.title}</h3>
-                  <span className={`event-status ${isEventPast(event.eventDate, today) ? 'event-status-past' : 'event-status-upcoming'}`}>
-                    {isEventPast(event.eventDate, today) ? 'Past' : 'Upcoming'}
-                  </span>
+          {events.map((event) => {
+            const { isPast, daysUntil } = getEventDateStatus(event.eventDate, today);
+            return (
+              <article className="poster-card" key={event.id}>
+                {event.posterUrl && <img className="poster-image" src={event.posterUrl} alt={`${event.title} poster`} />}
+                <div className="poster-body">
+                  <div className="event-title-row">
+                    <h3>{event.title}</h3>
+                    <div className="event-badges">
+                      <span className={`event-status ${isPast ? 'event-status-past' : 'event-status-upcoming'}`}>
+                        {isPast ? 'Past' : 'Upcoming'}
+                      </span>
+                      {daysUntil !== null && (
+                        <span className="event-status event-status-upcoming">
+                          {daysUntil === 0 ? 'Today' : `${daysUntil} ${daysUntil === 1 ? 'day' : 'days'} left`}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <p>{event.description || 'More details will be announced soon.'}</p>
+                  <p className="poster-meta">{event.venue || 'Venue TBA'} · {formatEventDate(event.eventDate)}</p>
+                  {event.organizer && <p className="poster-meta">Organized by {event.organizer}</p>}
+                  <p className="poster-meta">{event.participantCount || 0} registered</p>
+
+                  {isStudent && (event.registeredByMe ? (
+                    <button type="button" className="primary" onClick={() => cancelRegistration(event)}
+                      style={{ marginTop: 12, width: 'auto', padding: '8px 16px', background: '#64748b' }}>
+                      Cancel registration
+                    </button>
+                  ) : (
+                    <button type="button" className="primary" onClick={() => openRegister(event)}
+                      style={{ marginTop: 12, width: 'auto', padding: '8px 16px' }}>
+                      Register for event
+                    </button>
+                  ))}
+
+                  {(user?.role === 'ADMIN' || (canCreate && event.organizerId === user.userId)) && (
+                    <button type="button" className="primary" onClick={() => openParticipants(event)}
+                      style={{ marginTop: 12, width: 'auto', padding: '8px 16px', background: '#3D5A80' }}>
+                      View participants
+                    </button>
+                  )}
                 </div>
-                <p>{event.description || 'More details will be announced soon.'}</p>
-                <p className="poster-meta">{event.venue || 'Venue TBA'} · {formatEventDate(event.eventDate)}</p>
-                {event.organizer && <p className="poster-meta">Organized by {event.organizer}</p>}
-                <p className="poster-meta">{event.participantCount || 0} registered</p>
-
-                {isStudent && (event.registeredByMe ? (
-                  <button type="button" className="primary" onClick={() => cancelRegistration(event)}
-                    style={{ marginTop: 12, width: 'auto', padding: '8px 16px', background: '#64748b' }}>
-                    Cancel registration
-                  </button>
-                ) : (
-                  <button type="button" className="primary" onClick={() => openRegister(event)}
-                    style={{ marginTop: 12, width: 'auto', padding: '8px 16px' }}>
-                    Register for event
-                  </button>
-                ))}
-
-                {(user?.role === 'ADMIN' || (canCreate && event.organizerId === user.userId)) && (
-                  <button type="button" className="primary" onClick={() => openParticipants(event)}
-                    style={{ marginTop: 12, width: 'auto', padding: '8px 16px', background: '#3D5A80' }}>
-                    View participants
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
 
