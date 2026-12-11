@@ -10,6 +10,7 @@ export default function Forum() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const hasQuestionText = Boolean(form.content.trim());
 
   const load = useCallback(async () => {
     try {
@@ -25,13 +26,16 @@ export default function Forum() {
 
   const handleAsk = async (e) => {
     e.preventDefault();
+    const content = form.content.trim();
+    if (!content) return;
+
     setSubmitting(true);
     setError('');
     setSuccess('');
     try {
       await api.post('/questions', {
         title: form.title.trim(),
-        content: form.content.trim(),
+        content,
       });
       setForm({ title: '', content: '' });
       setSuccess('Your question has been posted.');
@@ -118,10 +122,17 @@ export default function Forum() {
             rows="4"
             value={form.content}
             maxLength={3000}
+            aria-invalid={!hasQuestionText}
+            aria-describedby={!hasQuestionText ? 'question-content-validation' : undefined}
             onChange={(e) => setForm({ ...form, content: e.target.value })}
             required
           />
-          <button className="primary" type="submit" disabled={submitting}>
+          {!hasQuestionText && (
+            <small id="question-content-validation" className="question-validation-message">
+              Please enter your question text.
+            </small>
+          )}
+          <button className="primary" type="submit" disabled={submitting || !hasQuestionText}>
             {submitting ? 'Posting...' : 'Post Question'}
           </button>
         </form>
