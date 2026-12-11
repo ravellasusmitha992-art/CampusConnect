@@ -11,6 +11,7 @@ export default function Announcements() {
   const [error, setError] = useState('');
   const [detailsTarget, setDetailsTarget] = useState(null);
   const [copiedAnnouncementId, setCopiedAnnouncementId] = useState(null);
+  const [copiedAnnouncementTextId, setCopiedAnnouncementTextId] = useState(null);
 
   const canPost = user && user.role === 'FACULTY';
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -44,6 +45,12 @@ export default function Announcements() {
     return () => window.clearTimeout(timeoutId);
   }, [copiedAnnouncementId]);
 
+  useEffect(() => {
+    if (copiedAnnouncementTextId === null) return undefined;
+    const timeoutId = window.setTimeout(() => setCopiedAnnouncementTextId(null), 2000);
+    return () => window.clearTimeout(timeoutId);
+  }, [copiedAnnouncementTextId]);
+
   const handleCreate = async (e) => {
     e.preventDefault();
     try {
@@ -66,6 +73,16 @@ export default function Announcements() {
       setCopiedAnnouncementId(announcement.id);
     } catch {
       setError('Could not copy announcement link. Please check clipboard permissions.');
+    }
+  };
+
+  const copyAnnouncementText = async (event, announcement) => {
+    event.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(`${announcement.title}\n\n${announcement.content}`);
+      setCopiedAnnouncementTextId(announcement.id);
+    } catch {
+      setError('Could not copy announcement text. Please check clipboard permissions.');
     }
   };
 
@@ -118,11 +135,19 @@ export default function Announcements() {
                 <span className="read-more-link">Read full announcement →</span>
                 <button
                   type="button"
-                  className="announcement-copy-link"
+                  className="announcement-copy-button"
                   aria-live="polite"
                   onClick={(event) => copyAnnouncementLink(event, a)}
                 >
                   {copiedAnnouncementId === a.id ? 'Link copied!' : 'Copy link'}
+                </button>
+                <button
+                  type="button"
+                  className="announcement-copy-button"
+                  aria-live="polite"
+                  onClick={(event) => copyAnnouncementText(event, a)}
+                >
+                  {copiedAnnouncementTextId === a.id ? 'Copied successfully' : 'Copy text'}
                 </button>
               </div>
             </div>
