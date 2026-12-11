@@ -114,7 +114,10 @@ function WorkspaceBody({ config, validate, summarize, actions, filter, Report, a
         </form>
       </section>
       <section className="ws-panel"><h2>{config.listLabel}</h2>
-        <div className="ws-filters"><label>Search<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search records" /></label>
+        <div className="ws-filters"><label>Search<span className="ws-search-control">
+          <input className={config.key === 'events' ? 'ws-search-input-with-clear' : undefined} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search records" />
+          {config.key === 'events' && query && <button className="ws-search-clear" type="button" aria-label="Clear search" onClick={() => setQuery('')}>×</button>}
+        </span></label>
         <label>Filter<select value={selection} onChange={event => setSelection(event.target.value)}>{config.filters.map(option => <option key={option}>{option}</option>)}</select></label>
         <label>Sort<select value={order} onChange={event => setOrder(event.target.value)}><option value="default">Recommended</option><option value="title">Name A–Z</option><option value="recent">Recently changed</option></select></label></div>
         <p className="ws-muted">Showing {visible.length} of {records.length} records</p>
