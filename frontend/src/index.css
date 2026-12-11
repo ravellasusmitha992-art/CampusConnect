@@ -156,6 +156,13 @@ input:focus, select:focus, textarea:focus {
   font-size: 12px;
 }
 
+.question-draft-status {
+  display: block;
+  margin: -8px 0 14px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
 
 button.primary {
   width: 100%;
