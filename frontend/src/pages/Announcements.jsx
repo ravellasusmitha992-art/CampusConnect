@@ -9,6 +9,7 @@ export default function Announcements() {
   const [form, setForm] = useState({ title: '', content: '', posterUrl: '' });
   const [error, setError] = useState('');
   const [detailsTarget, setDetailsTarget] = useState(null);
+  const [copiedAnnouncementId, setCopiedAnnouncementId] = useState(null);
 
   const canPost = user && user.role === 'FACULTY';
 
@@ -23,6 +24,18 @@ export default function Announcements() {
 
   useEffect(() => { load(); }, []);
 
+  useEffect(() => {
+    const announcementId = new URLSearchParams(window.location.search).get('announcement');
+    const announcement = announcements.find((item) => String(item.id) === announcementId);
+    if (announcement) setDetailsTarget(announcement);
+  }, [announcements]);
+
+  useEffect(() => {
+    if (copiedAnnouncementId === null) return undefined;
+    const timeoutId = window.setTimeout(() => setCopiedAnnouncementId(null), 2000);
+    return () => window.clearTimeout(timeoutId);
+  }, [copiedAnnouncementId]);
+
   const handleCreate = async (e) => {
     e.preventDefault();
     try {
@@ -31,6 +44,20 @@ export default function Announcements() {
       load();
     } catch (err) {
       setError('Failed to post announcement.');
+    }
+  };
+
+  const copyAnnouncementLink = async (event, announcement) => {
+    event.stopPropagation();
+    const url = new URL(window.location.href);
+    url.searchParams.set('announcement', announcement.id);
+    url.hash = '';
+
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setCopiedAnnouncementId(announcement.id);
+    } catch {
+      setError('Could not copy announcement link. Please check clipboard permissions.');
     }
   };
 
@@ -47,6 +74,7 @@ export default function Announcements() {
                    onChange={(e) => setForm({ ...form, title: e.target.value })} required />
             <textarea placeholder="Content" rows="3" value={form.content}
                       onChange={(e) => setForm({ ...form, content: e.target.value })} required />
+            <small className="announcement-character-count">{form.content.length} characters</small>
             <input placeholder="Poster image URL (optional)" value={form.posterUrl}
                    onChange={(e) => setForm({ ...form, posterUrl: e.target.value })} />
             <button className="primary" type="submit">Post</button>
@@ -66,7 +94,17 @@ export default function Announcements() {
               <p className="poster-meta">
                 By {a.postedBy?.fullName || 'Faculty'} · {a.createdAt ? new Date(a.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
               </p>
-              <span className="read-more-link">Read full announcement →</span>
+              <div className="announcement-card-actions">
+                <span className="read-more-link">Read full announcement →</span>
+                <button
+                  type="button"
+                  className="announcement-copy-link"
+                  aria-live="polite"
+                  onClick={(event) => copyAnnouncementLink(event, a)}
+                >
+                  {copiedAnnouncementId === a.id ? 'Link copied!' : 'Copy link'}
+                </button>
+              </div>
             </div>
           </div>
         ))}
