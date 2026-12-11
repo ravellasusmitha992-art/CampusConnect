@@ -7,11 +7,19 @@ export default function Announcements() {
   const { user } = useAuth();
   const [announcements, setAnnouncements] = useState([]);
   const [form, setForm] = useState({ title: '', content: '', posterUrl: '' });
+  const [searchQuery, setSearchQuery] = useState('');
   const [error, setError] = useState('');
   const [detailsTarget, setDetailsTarget] = useState(null);
   const [copiedAnnouncementId, setCopiedAnnouncementId] = useState(null);
 
   const canPost = user && user.role === 'FACULTY';
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredAnnouncements = announcements.filter((announcement) => (
+    !normalizedQuery
+    || [announcement.title, announcement.content].some((value) => (
+      String(value ?? '').toLowerCase().includes(normalizedQuery)
+    ))
+  ));
 
   const load = async () => {
     try {
@@ -82,8 +90,20 @@ export default function Announcements() {
         </div>
       )}
 
+      <label className="announcement-search">
+        <span>Search announcements</span>
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Search by title or content"
+        />
+      </label>
+      <p className="announcement-result-count" aria-live="polite">
+        {filteredAnnouncements.length} {filteredAnnouncements.length === 1 ? 'announcement' : 'announcements'} found
+      </p>
       <div className="poster-grid">
-        {announcements.map((a) => (
+        {filteredAnnouncements.map((a) => (
           <div className="poster-card poster-card-clickable" key={a.id} onClick={() => setDetailsTarget(a)}>
             {a.posterUrl && (
               <img className="poster-image" src={a.posterUrl} alt={a.title} />
