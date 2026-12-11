@@ -31,6 +31,12 @@
 .ws-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
 .ws-filters label { min-width: 0; font-size: .83rem; }
 .ws-filters input, .ws-filters select { margin-top: 6px; margin-bottom: 0; }
+.ws-search-control { display: block; position: relative; }
+.ws-search-input-with-clear { padding-right: 38px; }
+.ws-search-input-with-clear::-webkit-search-cancel-button { display: none; }
+.ws-search-clear { position: absolute; top: 50%; right: 9px; transform: translateY(-50%); border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.ws-search-clear:hover { color: var(--ink); }
+.ws-search-clear:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; border-radius: 3px; }
 .ws-list { display: grid; gap: 12px; }
 .ws-record { border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-wrap: anywhere; }
 .ws-record h3 { margin-bottom: 12px; font-size: 1.1rem; }
