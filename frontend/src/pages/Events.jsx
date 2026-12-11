@@ -13,9 +13,20 @@ function formatEventDate(value) {
   });
 }
 
+function isEventPast(value, today) {
+  if (!value) return false;
+  const eventDate = new Date(value);
+  if (Number.isNaN(eventDate.getTime())) return false;
+
+  const eventDay = new Date(eventDate.getFullYear(), eventDate.getMonth(), eventDate.getDate());
+  const todayDay = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return eventDay < todayDay;
+}
+
 export default function Events() {
   const { user } = useAuth();
   const [events, setEvents] = useState([]);
+  const [today, setToday] = useState(() => new Date());
   const [form, setForm] = useState(emptyEventForm);
   const [registrationForm, setRegistrationForm] = useState(emptyRegistration);
   const [registerTarget, setRegisterTarget] = useState(null);
@@ -28,6 +39,13 @@ export default function Events() {
 
   const canCreate = user?.role === 'FACULTY';
   const isStudent = user?.role === 'STUDENT';
+
+  useEffect(() => {
+    const now = new Date();
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const timeoutId = window.setTimeout(() => setToday(new Date()), nextMidnight.getTime() - now.getTime());
+    return () => window.clearTimeout(timeoutId);
+  }, [today]);
 
   const loadEvents = async () => {
     try {
@@ -145,7 +163,12 @@ export default function Events() {
             <article className="poster-card" key={event.id}>
               {event.posterUrl && <img className="poster-image" src={event.posterUrl} alt={`${event.title} poster`} />}
               <div className="poster-body">
-                <h3>{event.title}</h3>
+                <div className="event-title-row">
+                  <h3>{event.title}</h3>
+                  <span className={`event-status ${isEventPast(event.eventDate, today) ? 'event-status-past' : 'event-status-upcoming'}`}>
+                    {isEventPast(event.eventDate, today) ? 'Past' : 'Upcoming'}
+                  </span>
+                </div>
                 <p>{event.description || 'More details will be announced soon.'}</p>
                 <p className="poster-meta">{event.venue || 'Venue TBA'} · {formatEventDate(event.eventDate)}</p>
                 {event.organizer && <p className="poster-meta">Organized by {event.organizer}</p>}
