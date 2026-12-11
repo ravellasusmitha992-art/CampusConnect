@@ -149,6 +149,13 @@ input:focus, select:focus, textarea:focus {
   border-radius: 4px;
 }
 
+.question-validation-message {
+  display: block;
+  margin: -8px 0 14px;
+  color: var(--danger);
+  font-size: 12px;
+}
+
 
 button.primary {
   width: 100%;
