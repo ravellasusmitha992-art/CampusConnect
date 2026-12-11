@@ -175,6 +175,9 @@ export default function Events() {
                       <span className={`event-status ${isPast ? 'event-status-past' : 'event-status-upcoming'}`}>
                         {isPast ? 'Past' : 'Upcoming'}
                       </span>
+                      {user && event.registeredByMe === true && (
+                        <span className="event-status event-status-upcoming">Registered</span>
+                      )}
                       {daysUntil !== null && (
                         <span className="event-status event-status-upcoming">
                           {daysUntil === 0 ? 'Today' : `${daysUntil} ${daysUntil === 1 ? 'day' : 'days'} left`}
