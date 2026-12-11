@@ -428,6 +428,14 @@ h3 { margin-bottom: 10px; font-size: 17px; line-height: 1.3; }
   margin-bottom: 8px;
 }
 
+.event-badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .event-status {
   flex: 0 0 auto;
   border-radius: 999px;
