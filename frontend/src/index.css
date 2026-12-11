@@ -777,3 +777,90 @@ li:last-child {
     margin-top: 28px !important;
   }
 }
+
+/* Respect reduced motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Improve keyboard navigation focus visibility */
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Improve text selection appearance */
+::selection {
+  background-color: var(--amber);
+  color: #202020;
+}
+
+/* Improve scrollbar appearance */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--amber);
+  border-radius: 8px;
+}
+
+/* Improve browser autofill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+}
+
+/* Improve form placeholder readability */
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+
+/* Improve table row hover feedback */
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(245, 158, 11, 0.08);
+}
+
+/* Improve table header styling */
+thead th {
+  background-color: var(--navy);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 14px;
+}
+
+/* Improve table cell spacing */
+tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+/* Improve table border styling */
+tbody td {
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  border-bottom: 2px solid var(--amber);
+}
